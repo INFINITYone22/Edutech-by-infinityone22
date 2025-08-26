@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTech Quiz App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <h1>EduTech Quiz <span class="brand-by">by INFINITYone22</span></h1>
+            <div class="header-controls">
+                <button id="settings-btn" class="btn btn-secondary">Settings</button>
+                <button id="history-btn" class="btn btn-secondary">History</button>
+                <!-- theme toggle removed -->
+                <button id="debug-toggle" class="btn btn-secondary" title="Toggle Debug Mode">🐛</button>
+            </div>
+        </header>
+
+        <!-- Settings Modal -->
+        <div id="settings-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Settings</h2>
+                    <button id="close-settings" class="close-btn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="provider-select">AI Provider:</label>
+                        <select id="provider-select">
+                            <option value="lmstudio">LM Studio (Local)</option>
+                            <option value="gemini">Google Gemini</option>
+                        </select>
+                    </div>
+
+                    <!-- LM Studio Settings -->
+                    <div id="lmstudio-settings" class="provider-settings">
+                        <div class="form-group">
+                            <label for="lmstudio-url">Base URL:</label>
+                            <input type="text" id="lmstudio-url" placeholder="http://127.0.0.1:1234" value="http://127.0.0.1:1234">
+                        </div>
+                        <div class="form-group">
+                            <label for="lmstudio-model">Model:</label>
+                            <div class="model-input-group">
+                                <select id="lmstudio-model">
+                                    <option value="">Select a model...</option>
+                                </select>
+                                <button id="refresh-lmstudio-models" class="btn btn-secondary">🔄</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gemini Settings -->
+                    <div id="gemini-settings" class="provider-settings hidden">
+                        <div class="form-group">
+                            <label for="gemini-api-key">API Key:</label>
+                            <div class="input-with-icon">
+                                <input type="password" id="gemini-api-key" placeholder="Enter your Gemini API key">
+                                <button type="button" id="toggle-api-visibility" class="btn btn-secondary" title="Show/Hide">👁️</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="gemini-model">Model:</label>
+                            <div class="model-input-group">
+                                <select id="gemini-model">
+                                    <option value="gemini-1.5-flash">gemini-1.5-flash</option>
+                                    <option value="gemini-1.5-pro">gemini-1.5-pro</option>
+                                </select>
+                                <button id="refresh-gemini-models" class="btn btn-secondary">🔄</button>
+                                <button id="test-gemini" class="btn btn-primary">Test Gemini</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button id="save-settings" class="btn btn-primary">Save</button>
+                        <button id="cancel-settings" class="btn btn-secondary">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Modal -->
+        <div id="history-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Lesson History</h2>
+                    <div>
+                        <button id="clear-history" class="btn btn-danger">Clear All</button>
+                    </div>
+                    <button id="close-history" class="close-btn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div id="history-list" class="history-list">
+                        <!-- History items will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Lesson Starter -->
+            <div id="lesson-starter" class="lesson-starter">
+                <h2>Start a New Lesson</h2>
+                <div class="starter-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="subject">Subject:</label>
+                            <select id="subject">
+                                <option value="math">Mathematics</option>
+                                <option value="science">Science</option>
+                                <option value="history">History</option>
+                                <option value="geography">Geography</option>
+                                <option value="english">English</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="grade">Grade Level:</label>
+                            <select id="grade">
+                                <option value="elementary">Elementary (K-5)</option>
+                                <option value="middle">Middle School (6-8)</option>
+                                <option value="high">High School (9-12)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="topic">Topic:</label>
+                            <input type="text" id="topic" placeholder="e.g., Fractions, Solar System, American Revolution">
+                        </div>
+                        <div class="form-group">
+                            <label for="language">Language:</label>
+                            <select id="language">
+                                <option value="english">English</option>
+                                <option value="spanish">Spanish</option>
+                                <option value="french">French</option>
+                                <option value="german">German</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="tone">Teaching Tone:</label>
+                        <select id="tone">
+                            <option value="friendly">Friendly & Encouraging</option>
+                            <option value="playful">Playful & Fun</option>
+                            <option value="serious">Serious & Academic</option>
+                            <option value="creative">Creative & Imaginative</option>
+                        </select>
+                    </div>
+                    <button id="start-lesson" class="btn btn-primary btn-large">Generate Lesson & Quiz</button>
+                </div>
+            </div>
+
+            <!-- Chat Interface -->
+            <div id="chat-interface" class="chat-interface hidden">
+                <div id="chat-messages" class="chat-messages">
+                    <!-- Messages will be populated here -->
+                </div>
+                <div class="chat-controls">
+                    <button id="abort-btn" class="btn btn-danger hidden">Stop</button>
+                    <button id="new-lesson-btn" class="btn btn-secondary">New Lesson</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">© INFINITYone22 (Rohith Garapati)</footer>
+
+        <!-- Toast Container -->
+        <div id="toast-container" class="toast-container"></div>
+
+        <!-- Loading Indicator -->
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Generating your lesson...</p>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
