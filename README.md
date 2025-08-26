@@ -8,7 +8,6 @@ A desktop educational application built with Electron and Python that generates 
 - 🔄 **Multiple AI Providers**: Support for LM Studio (local) and Google Gemini (cloud)
 - 💬 **Interactive Chat Interface**: Real-time streaming responses with markdown rendering
 - 📚 **Lesson History**: Save and replay previous lessons
-- 🎨 **Dark/Light Theme**: Automatic theme detection with manual toggle
 - ⚙️ **Dynamic Model Discovery**: Automatically detect available models from your AI provider
 - 📱 **Responsive Design**: Clean, minimal interface that works on different screen sizes
 
